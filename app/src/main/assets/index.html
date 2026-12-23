@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vidora Pro</title><style>
+:root{--o:#ff7900;--r:#ff3d24;--ink:#151923;--muted:#777985;--p:#fff1e8}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Arial,sans-serif}
+header{padding:20px;background:radial-gradient(circle at 100% 0,#ffe1c3,transparent 45%),#fff}
+.top{display:flex;justify-content:space-between;color:#777;font-size:13px}.brand{text-align:center;padding:24px 0 15px}
+.logo{width:72px;height:72px;margin:auto auto 8px;border-radius:22px;background:linear-gradient(135deg,#171923 0 48%,#ff7a00 49%,#ff382b);display:grid;place-items:center;color:white;font-size:46px;font-weight:900}
+h1{font-size:30px;margin:6px 0;font-weight:900}h1 span{color:var(--o)}.tag{color:var(--muted);font-size:14px}
+main{padding:8px 18px 90px}.card{background:white;border:1px solid #ffe1d1;border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 8px 24px #25160c0b}
+h2{font-size:18px;margin:0 0 12px}.field{width:100%;border:1px solid #eee;border-radius:15px;padding:16px;font-size:15px;direction:ltr;text-align:left}
+.btn{border:0;border-radius:16px;background:linear-gradient(110deg,var(--o),var(--r));color:white;font-weight:800;font-size:16px;padding:16px;width:100%;margin-top:12px}
+.note,.aboutline{font-size:13px;color:var(--muted);line-height:1.8}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tile{background:var(--p);border-radius:17px;padding:14px 5px;text-align:center;color:#e85b00;font-size:13px;font-weight:bold}.tile b{display:block;font-size:23px;margin-bottom:5px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f3f3f3;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #f1e7e1;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:#666;font-size:12px}.active{color:var(--o)!important;font-weight:bold}
+.page{display:none}.page.active{display:block}
+</style></head><body>
+<header><div class="top"><span>VIDORA PRO</span><span>● ● ●</span></div><div class="brand"><div class="logo">V</div><h1>VIDORA <span>PRO</span></h1><div class="tag">Download. Save. Enjoy.</div></div></header>
+<main>
+<section id="home" class="page active"><div class="card"><h2>حمّل الفيديو</h2><input id="videoUrl" class="field" type="url" placeholder="https://example.com/video.mp4"><button class="btn" onclick="startDownload()">⬇　تحميل الفيديو</button><p class="note">يدعم روابط ملفات الفيديو المباشرة التي تملك حق تنزيلها. لا يتجاوز قيود المنصات أو حقوق النشر.</p></div>
+<div class="tiles"><div class="tile"><b>⚡</b>سهل وسريع</div><div class="tile"><b>✓</b>حفظ محلي</div><div class="tile"><b>HD</b>حسب المصدر</div></div>
+<div class="card"><h2>طريقة الاستعمال</h2><div class="row"><span>1. انسخ رابط ملف الفيديو المباشر</span><b>🔗</b></div><div class="row"><span>2. ألصقه في الخانة أعلاه</span><b>📋</b></div><div class="row"><span>3. اضغط تحميل</span><b>⬇</b></div></div></section>
+<section id="downloads" class="page"><div class="card"><h2>التحميلات</h2><p class="aboutline">ستجد الملفات في مجلد Downloads على هاتفك.</p></div></section>
+<section id="favorites" class="page"><div class="card"><h2>المفضلة</h2><p class="aboutline">يمكن إضافة تنظيم المفضلة في تحديث لاحق.</p></div></section>
+<section id="about" class="page"><div class="card"><h2>حول التطبيق</h2><p class="aboutline">Vidora Pro تطبيق بسيط لتنزيل ملفات الفيديو المباشرة التي تملك حق حفظها على جهازك.</p><div class="row"><span>الإصدار</span><b>1.0.0</b></div><div class="row"><span>المطور</span><b>K.hicham</b></div><div class="row"><span>اللغات</span><b>العربية</b></div><p class="aboutline" style="text-align:center;margin-top:20px">Designed with ❤️ by <b style="color:#f60">K.hicham</b></p></div></section>
+</main><nav><button class="active" onclick="showPage('home',this)">⌂<br>الرئيسية</button><button onclick="showPage('downloads',this)">⬇<br>التحميلات</button><button onclick="showPage('favorites',this)">♡<br>المفضلة</button><button onclick="showPage('about',this)">ⓘ<br>حول</button></nav>
+<script>
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function startDownload(){let v=document.getElementById('videoUrl').value.trim();if(!v){alert('ألصق رابط الفيديو أولاً');return}try{new URL(v)}catch(e){alert('المرجو إدخال رابط صحيح');return}if(window.AndroidBridge)AndroidBridge.downloadDirectVideo(v);else alert('شغّل التطبيق على Android لبدء التحميل')}
+</script></body></html>
